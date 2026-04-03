@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-voltim-dark: #0F172A; /* Deep slate */
+  --color-voltim-blue: #3B82F6;
+  --color-voltim-accent: #EA580C; /* Copper/Orange */
+  --color-voltim-purple: #8B5CF6; /* Electric purple */
+  --color-voltim-green: #10B981;
+  --color-voltim-bg: #F8FAFC;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  body {
+    @apply font-sans bg-voltim-bg text-slate-800;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-200;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm;
+  }
+
+  .nav-tab {
+    @apply px-4 py-4 text-sm font-medium transition-all relative;
+  }
+
+  .nav-tab-active {
+    @apply text-voltim-dark dark:text-white;
+  }
+
+  .nav-tab-active::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-1 bg-voltim-accent rounded-t-full;
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility clip-path-slant {
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+  @media (max-width: 768px) {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  }
+}
+

@@ -1,0 +1,8 @@
+{
+  "name": "VOLTIM Logistics",
+  "description": "Plataforma avançada de gestão logística com expedição, roteirização, controle de carga e assistente de IA.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
